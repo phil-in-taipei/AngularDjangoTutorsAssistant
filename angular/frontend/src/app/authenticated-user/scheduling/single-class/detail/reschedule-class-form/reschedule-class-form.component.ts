@@ -26,7 +26,9 @@ import {
 export class RescheduleClassFormComponent implements OnInit{
 
   dateModel: NgbDateStruct | null = null;
+  duration: DurationOptionsInterface | null = null;
   startTime: NgbTimeStruct = { hour: 13, minute: 0, second: 0 };
+
   @Input() scheduledClass: ScheduledClassModel;
   @Output() closeFormEvent = new EventEmitter<boolean>();
   classDurationOptions: DurationOptionsInterface[];
@@ -35,6 +37,28 @@ export class RescheduleClassFormComponent implements OnInit{
 
   ngOnInit(): void {
     this.classDurationOptions = getClassDurationsOptions();
+    this.populateForm();
+  }
+
+  private populateForm(): void {
+    const sc = this.scheduledClass;
+
+    // Split the string rather than using new Date(), to avoid time zone shifts.
+    const [year, month, day] = sc.date.split('-').map(Number);
+    const [startH, startM] = sc.start_time.split(':').map(Number);
+    const [finishH, finishM] = sc.finish_time.split(':').map(Number);
+
+    this.dateModel = { year, month, day };
+    this.startTime = { hour: startH, minute: startM, second: 0 };
+
+    // Stored finish time is (start + duration - 1 minute).
+    // The + 1440 and % 1440 handle a class that runs to or past midnight.
+    const durationMins =
+      ((finishH * 60 + finishM) - (startH * 60 + startM) + 1 + 1440) % 1440;
+
+    this.duration = this.classDurationOptions.find(
+      opt => opt.timeArr[0] * 60 + opt.timeArr[1] === durationMins
+    ) ?? null;
   }
 
   onSubmitRescheduledClass(form: NgForm) {
@@ -53,7 +77,7 @@ export class RescheduleClassFormComponent implements OnInit{
     const { hour, minute } = form.value.startTime;
     const d = form.value.date;
     const startTimeStr = getFormattedTime(hour, minute);
-    const durationArr = form.value.duration.split(',');
+    const durationArr = form.value.duration.timeArr;
 
     const dt = new Date();
     dt.setHours(hour, minute, 0, 0);

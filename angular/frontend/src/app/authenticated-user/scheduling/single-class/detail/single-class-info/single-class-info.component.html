@@ -229,13 +229,9 @@
                 </div>
                 <hr class="thin-br"/>
               </div>
-              <div [hidden]="!rescheduleFormVisible"
-                [style.opacity]="!rescheduleFormVisible ? '0' : '1'"
-                [style.visibility]="!rescheduleFormVisible ? 'hidden' : 'visible'"
-                class="m-3 p-2"
-              >
+              <div *ngIf="rescheduleFormVisible" class="m-3 p-2">
                 <app-reschedule-class-form
-                  [scheduledClass]=scheduledClass
+                  [scheduledClass]="scheduledClass"
                   (closeFormEvent)="closeFormHander($event)"
                 >
                 </app-reschedule-class-form>

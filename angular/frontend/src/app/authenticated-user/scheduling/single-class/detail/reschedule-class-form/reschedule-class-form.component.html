@@ -47,10 +47,10 @@
             <label for="duration" class="form-label">Class Duration</label>
             <hr class="thin-br" />
             <select id="duration" class="form-select bg-transparent text-secondary border-secondary"
-                    name="duration" ngModel required #duration="ngModel"
-                    [class.is-invalid]="duration.touched && duration.invalid">
+                    name="duration" [(ngModel)]="duration" required #durationCtrl="ngModel"
+                    [class.is-invalid]="durationCtrl.touched && durationCtrl.invalid">
               <option [ngValue]="null" disabled>Choose a duration...</option>
-              <option *ngFor="let opt of classDurationOptions" [value]="opt.timeArr">
+              <option *ngFor="let opt of classDurationOptions" [ngValue]="opt">
                 {{ opt.stringVal }}
               </option>
             </select>
