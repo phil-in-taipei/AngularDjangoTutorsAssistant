@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { Component, Input, EventEmitter, Output, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
@@ -18,15 +18,34 @@ import {
   templateUrl: './edit-class-status-form.component.html',
   styleUrl: './edit-class-status-form.component.css'
 })
-export class EditClassStatusFormComponent {
+export class EditClassStatusFormComponent implements OnInit {
   
   @Input() scheduledClass: ScheduledClassModel;
   @Output() closeFormEvent = new EventEmitter<boolean>();
+
+  classStatus: string | null = null;
+  teacherNotes = '';
+  classContent = '';
+  // Must match the <option> values in the template.
+  private readonly selectableStatuses = [
+    'scheduled', 'completed', 'cancelled', 'same_day_cancellation'
+  ];
 
   constructor(
     private store: Store<ScheduledClassesState>
   ) { }
 
+  ngOnInit(): void {
+    const sc = this.scheduledClass;
+
+    // A status that isn't in the dropdown (e.g. cancellation_request) is left
+    // empty, so the user has to choose one instead of silently resubmitting it.
+    this.classStatus = this.selectableStatuses.includes(sc.class_status)
+      ? sc.class_status
+      : null;
+    this.teacherNotes = sc.teacher_notes ?? '';
+    this.classContent = sc.class_content ?? '';
+  }
 
   onSubmitClassStatusUpdate(form: NgForm) {
     if (form.invalid) {

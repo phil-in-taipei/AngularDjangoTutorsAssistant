@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { Component, Input, EventEmitter, Output, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
@@ -22,16 +22,21 @@ import { VenueSpaceModel } from 'src/app/models/venues.model';
   templateUrl: './edit-class-location-form.component.html',
   styleUrl: './edit-class-location-form.component.css'
 })
-export class EditClassLocationFormComponent {
+export class EditClassLocationFormComponent implements OnInit {
 
   @Input() scheduledClass: ScheduledClassModel;
   @Input() venueSpaces: VenueSpaceModel[];
   @Output() closeFormEvent = new EventEmitter<boolean>();
 
+  location: number | null = null;
+
   constructor(
     private store: Store<ScheduledClassesState>
   ) { }
 
+  ngOnInit(): void {
+    this.location = this.scheduledClass.location ?? null;
+  }
 
   onSubmitEditedLocation(form: NgForm) {
     console.log('submit edited location now ...')

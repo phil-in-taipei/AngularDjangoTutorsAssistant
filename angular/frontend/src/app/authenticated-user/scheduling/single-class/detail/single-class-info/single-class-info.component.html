@@ -205,13 +205,9 @@
                 </div>
               </div>
               <hr class="thin-br"/>
-              <div [hidden]="!editStatusFormVisible"
-                [style.opacity]="!editStatusFormVisible ? '0' : '1'"
-                [style.visibility]="!editStatusFormVisible ? 'hidden' : 'visible'"
-                class="m-3 p-2"
-              >
+              <div *ngIf="editStatusFormVisible" class="m-3 p-2">
                 <app-edit-class-status-form
-                  [scheduledClass]=scheduledClass
+                  [scheduledClass]="scheduledClass"
                   (closeFormEvent)="closeFormHander($event)"
                 >
                 </app-edit-class-status-form>
@@ -250,14 +246,10 @@
                   </div>
                   <hr class="thin-br"/>
                 </div>
-                <div [hidden]="!editLocationFormVisible"
-                  [style.opacity]="!editLocationFormVisible ? '0' : '1'"
-                  [style.visibility]="!editLocationFormVisible ? 'hidden' : 'visible'"
-                  class="m-3 p-2"
-                >
+                <div *ngIf="editLocationFormVisible" class="m-3 p-2">
                   <app-edit-class-location-form
-                    [scheduledClass]=scheduledClass
-                    [venueSpaces]=venueSpaces
+                    [scheduledClass]="scheduledClass"
+                    [venueSpaces]="venueSpaces"
                     (closeFormEvent)="closeFormHander($event)"
                   >
                   </app-edit-class-location-form>
@@ -265,7 +257,6 @@
                 </div>
               </div>
             </ng-template>
-
         </div>
     </div>
 </div>
